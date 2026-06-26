@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pos Scan P2U — Monitoring HP</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/css/coreui.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <%- include('partials/sidebar') %>
+
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+      <%- include('partials/header') %>
+
+        <div class="body flex-grow-1 px-3">
+          <div class="container-lg">
+
+            <div class="row mb-4">
+              <div class="col-12">
+                <h4 class="mb-0 fw-bold">Pos Penjagaan Pintu Utama</h4>
+                <div class="small text-medium-emphasis">Pemindaian QR Handphone Petugas</div>
+              </div>
+            </div>
+
+            <div class="row">
+
+              <div class="col-lg-4 mb-4">
+                <div class="card mb-4 border-primary shadow-sm">
+                  <div class="card-header bg-primary text-white fw-semibold">
+                    <i class="fa-solid fa-qrcode me-2"></i> Input Scanner
+                  </div>
+                  <div class="card-body text-center py-5">
+                    <input type="text" id="kode_hp_input"
+                      class="form-control form-control-lg text-center font-monospace mb-3 border-2 border-primary"
+                      placeholder="[ SCAN QR DI SINI ]" autofocus autocomplete="off" style="font-size: 1.5rem;">
+                    <div class="small text-muted"><i class="fa-solid fa-circle-info me-1"></i> Arahkan scanner ke QR
+                      Code. Kursor telah dikunci pada area ini.</div>
+                  </div>
+                </div>
+
+                <div id="alert_box" class="alert d-none fw-semibold shadow-sm" role="alert"></div>
+
+                <div class="card shadow-sm border-0">
+                  <div class="card-header bg-white fw-semibold"><i
+                      class="fa-solid fa-chart-simple me-2 text-primary"></i> Sesi Aktif Hari Ini</div>
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between text-center">
+                      <div>
+                        <div class="fs-2 fw-bold text-success" id="count-masuk">0</div>
+                        <div class="small text-muted text-uppercase fw-semibold">Masuk</div>
+                      </div>
+                      <div class="vr"></div>
+                      <div>
+                        <div class="fs-2 fw-bold text-secondary" id="count-keluar">0</div>
+                        <div class="small text-muted text-uppercase fw-semibold">Keluar</div>
+                      </div>
+                      <div class="vr"></div>
+                      <div>
+                        <div class="fs-2 fw-bold text-primary" id="count-total">0</div>
+                        <div class="small text-muted text-uppercase fw-semibold">Total</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-8">
+                <div class="card h-100 shadow-sm border-0">
+                  <div class="card-header bg-white d-flex justify-content-between align-items-center fw-semibold">
+                    <span><i class="fa-solid fa-address-card me-2 text-primary"></i> Identitas Perangkat</span>
+                    <span id="scan-timestamp" class="badge bg-light text-dark border font-monospace"></span>
+                  </div>
+                  <div class="card-body d-flex align-items-center justify-content-center">
+
+                    <div id="empty_state" class="text-center text-muted">
+                      <i class="fa-solid fa-expand fs-1 mb-3 opacity-25"></i>
+                      <h5 class="fw-semibold">Menunggu Pemindaian...</h5>
+                      <p class="small">Data petugas dan foto perangkat akan otomatis muncul di sini.</p>
+                    </div>
+
+                    <div id="display_state" class="w-100 d-none">
+                      <div class="row">
+                        <div class="col-md-7">
+                          <div class="mb-4">
+                            <span id="view_status_big" class="badge fs-6 px-3 py-2 shadow-sm"></span>
+                          </div>
+                          <table class="table table-borderless table-sm">
+                            <tr>
+                              <td class="text-muted w-25">Pemilik</td>
+                              <td class="fw-bold fs-5" id="view_nama"></td>
+                            </tr>
+                            <tr>
+                              <td class="text-muted">Kode HP</td>
+                              <td class="font-monospace text-primary fw-bold fs-5" id="view_kode"></td>
+                            </tr>
+                            <tr>
+                              <td class="text-muted">Spesifikasi</td>
+                              <td class="fw-semibold" id="view_spek"></td>
+                            </tr>
+                            <tr>
+                              <td class="text-muted">No. Telepon</td>
+                              <td class="font-monospace fw-semibold" id="view_telp"></td>
+                            </tr>
+                          </table>
+                        </div>
+
+                        <div class="col-md-5 d-flex gap-2 justify-content-center">
+                          <div class="text-center">
+                            <img id="img_depan" src="" alt="Depan" class="img-thumbnail shadow-sm"
+                              style="max-height: 220px; display: none;">
+                            <div class="small mt-2 text-muted fw-bold photo-label" style="display: none;">Tampak Depan
+                            </div>
+                          </div>
+                          <div class="text-center">
+                            <img id="img_belakang" src="" alt="Belakang" class="img-thumbnail shadow-sm"
+                              style="max-height: 220px; display: none;">
+                            <div class="small mt-2 text-muted fw-bold photo-label" style="display: none;">Tampak
+                              Belakang</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/js/coreui.bundle.min.js"></script>
+
+    <script>
+      const inputField = document.getElementById('kode_hp_input');
+      const alertBox = document.getElementById('alert_box');
+      const emptyState = document.getElementById('empty_state');
+      const displayState = document.getElementById('display_state');
+      let cntMasuk = 0, cntKeluar = 0;
+
+      // Logika Penguncian Kursor
+      document.addEventListener('click', () => inputField.focus());
+      inputField.addEventListener('blur', () => {
+        setTimeout(() => inputField.focus(), 10);
+      });
+
+      inputField.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const value = this.value.trim().toUpperCase();
+          if (value) sendScanData(value);
+          this.value = '';
+        }
+      });
+
+      function sendScanData(kode) {
+        fetch('/p2u/scan', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ kode_hp: kode })
+        })
+          .then(async r => {
+            // PENANGANAN BUG SESI: Jika respons adalah 401 Unauthorized, paksa pindah ke halaman login
+            if (r.status === 401) {
+              window.location.href = '/login';
+              return Promise.reject('SESSION_EXPIRED');
+            }
+            return r.json();
+          })
+          .then(res => {
+            alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
+
+            if (res.success) {
+              alertBox.classList.add('alert-success');
+              alertBox.innerHTML = `<i class="fa-solid fa-circle-check me-2 fs-5 align-middle"></i> <span class="align-middle">${res.message}</span>`;
+
+              emptyState.classList.add('d-none');
+              displayState.classList.remove('d-none');
+
+              document.getElementById('view_nama').textContent = res.data.nama_petugas;
+              document.getElementById('view_kode').textContent = res.data.kode_hp;
+              document.getElementById('view_spek').textContent = `${res.data.merek} ${res.data.model} · ${res.data.warna}`;
+              document.getElementById('view_telp').textContent = res.data.nomor_hp;
+
+              const imgDepan = document.getElementById('img_depan');
+              const imgBelakang = document.getElementById('img_belakang');
+
+              if (res.data.foto_depan) {
+                imgDepan.src = '/uploads/' + res.data.foto_depan;
+                imgDepan.style.display = "block";
+                imgDepan.nextElementSibling.style.display = "block";
+              } else {
+                imgDepan.style.display = "none";
+                imgDepan.nextElementSibling.style.display = "none";
+              }
+
+              if (res.data.foto_belakang) {
+                imgBelakang.src = '/uploads/' + res.data.foto_belakang;
+                imgBelakang.style.display = "block";
+                imgBelakang.nextElementSibling.style.display = "block";
+              } else {
+                imgBelakang.style.display = "none";
+                imgBelakang.nextElementSibling.style.display = "none";
+              }
+
+              const ts = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+              document.getElementById('scan-timestamp').textContent = `Waktu Pencatatan: ${ts}`;
+
+              const badge = document.getElementById('view_status_big');
+              if (res.data.status === 'MASUK') {
+                badge.textContent = 'STATUS: MASUK KE LAPAS';
+                badge.className = 'badge bg-success fs-6 px-3 py-2 shadow-sm';
+                cntMasuk++;
+              } else {
+                badge.textContent = 'STATUS: KELUAR LAPAS';
+                badge.className = 'badge bg-secondary fs-6 px-3 py-2 shadow-sm';
+                cntKeluar++;
+              }
+              document.getElementById('count-masuk').textContent = cntMasuk;
+              document.getElementById('count-keluar').textContent = cntKeluar;
+              document.getElementById('count-total').textContent = cntMasuk + cntKeluar;
+
+            } else {
+              alertBox.classList.add('alert-danger');
+              alertBox.innerHTML = `<i class="fa-solid fa-circle-xmark me-2 fs-5 align-middle"></i> <span class="align-middle">${res.message}</span>`;
+              displayState.classList.add('d-none');
+              emptyState.classList.remove('d-none');
+            }
+          })
+          .catch(err => {
+            // Abaikan pesan error jika pengalihan halaman sedang berlangsung
+            if (err === 'SESSION_EXPIRED') return;
+
+            alertBox.classList.remove('d-none', 'alert-success');
+            alertBox.classList.add('alert-danger');
+            alertBox.innerHTML = `<i class="fa-solid fa-wifi me-2"></i> Koneksi server terputus. Pastikan jaringan stabil.`;
+          });
+      }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Monitoring HP Lapas</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/css/coreui.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Sedikit penyesuaian untuk font monospace pada kode HP */
+    .font-monospace {
+      font-family: 'Courier New', Courier, monospace;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <%- include('partials/sidebar') %>
+
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+
+      <%- include('partials/header') %>
+
+        <div class="body flex-grow-1 px-3">
+          <div class="container-lg">
+
+            <div class="row">
+              <div class="col-sm-6 col-lg-4">
+                <div class="card mb-4 text-white bg-primary">
+                  <div class="card-body pb-0 d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fs-4 fw-semibold">
+                        <%= totalHp %> <span class="fs-6 fw-normal">Unit</span>
+                      </div>
+                      <div>Total HP Terdaftar</div>
+                    </div>
+                    <i class="fa-solid fa-mobile-screen-button fs-3 opacity-50"></i>
+                  </div>
+                  <div class="c-chart-wrapper mt-3 mx-3" style="height:40px;"></div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-4">
+                <div class="card mb-4 text-white bg-info">
+                  <div class="card-body pb-0 d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fs-4 fw-semibold">
+                        <%= totalScan %> <span class="fs-6 fw-normal">Aktivitas</span>
+                      </div>
+                      <div>Log Scan P2U Hari Ini</div>
+                    </div>
+                    <i class="fa-solid fa-right-left fs-3 opacity-50"></i>
+                  </div>
+                  <div class="c-chart-wrapper mt-3 mx-3" style="height:40px;"></div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-4">
+                <div class="card mb-4 text-white bg-warning">
+                  <div class="card-body pb-0 d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="fs-4 fw-semibold">
+                        <%= hpAktif %> <span class="fs-6 fw-normal">Perangkat</span>
+                      </div>
+                      <div>HP Masuk (Di Dalam Lapas)</div>
+                    </div>
+                    <i class="fa-solid fa-building-shield fs-3 opacity-50"></i>
+                  </div>
+                  <div class="c-chart-wrapper mt-3 mx-3" style="height:40px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-4">
+              <div class="card-body">
+                <form method="GET" action="/dashboard" class="row g-3 align-items-center">
+                  <div class="col-12 col-md-10">
+                    <div class="input-group">
+                      <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass"></i></span>
+                      <input type="text" name="search" class="form-control"
+                        placeholder="Cari berdasarkan nama pemilik atau Kode HP (Contoh: HP000001)..."
+                        value="<%= searchQuery || '' %>" required autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary">Cari Data</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <% if (searchQuery) { %>
+              <div class="card mb-4 border-success">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                  <span><i class="fa-solid fa-check-circle me-2"></i> Hasil Pencarian (<%= searchResults.length %>
+                      ditemukan)</span>
+                  <a href="/dashboard" class="btn btn-sm btn-light text-success fw-bold">✕ Bersihkan</a>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Kode HP</th>
+                          <th>Nama Petugas</th>
+                          <th>Spesifikasi</th>
+                          <th>No. Telepon</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% if (searchResults.length===0) { %>
+                          <tr>
+                            <td colspan="6" class="text-center text-danger py-4 fw-bold">
+                              <i class="fa-solid fa-triangle-exclamation me-1"></i> Tidak ada data cocok dengan "<%=
+                                searchQuery %>"
+                            </td>
+                          </tr>
+                          <% } else { %>
+                            <% searchResults.forEach(hp=> { %>
+                              <tr>
+                                <td class="font-monospace text-primary fw-bold">
+                                  <%= hp.kode_hp %>
+                                </td>
+                                <td class="fw-semibold">
+                                  <%= hp.nama_petugas %>
+                                </td>
+                                <td>
+                                  <%= hp.merek %>
+                                    <%= hp.model %>
+                                </td>
+                                <td class="font-monospace">
+                                  <%= hp.nomor_hp %>
+                                </td>
+                                <td>
+                                  <span
+                                    class="badge rounded-pill <%= hp.status === 'MASUK' ? 'text-bg-success' : 'text-bg-secondary' %>">
+                                    <%= hp.status %>
+                                  </span>
+                                </td>
+                                <td>
+                                  <a href="/kamtib/detail/<%= hp.kode_hp %>" class="btn btn-sm btn-primary"><i
+                                      class="fa-solid fa-folder-open me-1"></i> Detail</a>
+                                </td>
+                              </tr>
+                              <% }); %>
+                                <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <% } %>
+
+                <div class="card mb-4">
+                  <div class="card-header border-bottom-0">
+                    <i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i> <strong>Log Lalu Lintas
+                      Terbaru</strong> (10 aktivitas terakhir)
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Waktu</th>
+                          <th>Aktivitas</th>
+                          <th>Kode HP</th>
+                          <th>Pemilik</th>
+                          <th>Petugas P2U</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% if (logs.length===0) { %>
+                          <tr>
+                            <td colspan="5" class="text-center text-muted py-4">Belum ada aktivitas scan hari ini.</td>
+                          </tr>
+                          <% } else { %>
+                            <% logs.forEach(log=> { %>
+                              <tr>
+                                <td class="font-monospace">
+                                  <%= new Date(log.waktu_scan).toLocaleTimeString('id-ID', { hour: '2-digit' ,
+                                    minute: '2-digit' , second: '2-digit' }) %>
+                                </td>
+                                <td>
+                                  <span
+                                    class="badge <%= log.jenis_scan === 'MASUK' ? 'text-bg-success' : 'text-bg-secondary' %>">
+                                    <i
+                                      class="fa-solid <%= log.jenis_scan === 'MASUK' ? 'fa-arrow-right-to-bracket' : 'fa-arrow-right-from-bracket' %> me-1"></i>
+                                    <%= log.jenis_scan %>
+                                  </span>
+                                </td>
+                                <td class="font-monospace text-primary fw-bold">
+                                  <%= log.kode_hp %>
+                                </td>
+                                <td class="fw-semibold">
+                                  <%= log.nama_petugas %>
+                                </td>
+                                <td class="text-muted">
+                                  <%= log.petugas_scan %>
+                                </td>
+                              </tr>
+                              <% }); %>
+                                <% } %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+          </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/js/coreui.bundle.min.js"></script>
+</body>
+
+</html>

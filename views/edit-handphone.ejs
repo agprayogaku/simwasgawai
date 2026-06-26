@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perbarui Data HP — Monitoring HP Lapas</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/css/coreui.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .upload-area {
+      border: 2px dashed #c4c9d0;
+      border-radius: 0.375rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      background-color: #f8f9fa;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .upload-area:hover {
+      border-color: #321fdb;
+      background-color: #ebedfb;
+    }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-preview {
+      max-height: 150px;
+      border-radius: 0.375rem;
+      display: none;
+      margin: 0 auto 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+  </style>
+</head>
+
+<body>
+
+  <%- include('partials/sidebar') %>
+
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+      <%- include('partials/header') %>
+
+        <div class="body flex-grow-1 px-3">
+          <div class="container-lg">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <div class="badge bg-primary mb-2 font-monospace fs-6" id="txtIDPerangkat">MEMUAT KODE...</div>
+                <h4 class="mb-0 fw-bold">Perbarui Registrasi Handphone</h4>
+                <div class="small text-medium-emphasis">Ubah informasi atau perbarui foto fisik perangkat ini.</div>
+              </div>
+              <a id="lnkBatalAtas" href="/dashboard" class="btn btn-outline-secondary"><i
+                  class="fa-solid fa-times me-1"></i> Batal</a>
+            </div>
+
+            <form id="formPenyuntingan" method="POST" enctype="multipart/form-data">
+
+              <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                  <i class="fa-solid fa-user text-primary me-2"></i> Data Petugas Pemilik
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Nama Lengkap Petugas</label>
+                      <input type="text" name="nama_petugas" id="nama_petugas" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Nomor Telepon Aktif</label>
+                      <input type="text" name="nomor_hp" id="nomor_hp" class="form-control font-monospace" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                  <i class="fa-solid fa-mobile-screen text-primary me-2"></i> Spesifikasi Perangkat
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Merek</label>
+                      <input type="text" name="merek" id="merek" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Model / Tipe</label>
+                      <input type="text" name="model" id="model" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Warna Casing</label>
+                      <input type="text" name="warna" id="warna" class="form-control" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                  <div><i class="fa-solid fa-camera text-primary me-2"></i> Dokumentasi Foto Perangkat</div>
+                  <span class="badge bg-light text-dark border">Kosongkan jika tidak diganti</span>
+                </div>
+                <div class="card-body">
+                  <div class="row g-4">
+
+                    <div class="col-md-6 text-center">
+                      <label class="form-label fw-semibold d-block text-start">Foto Tampak Depan Saat Ini</label>
+                      <div id="status_depan" class="mb-2 text-start"></div>
+                      <div class="upload-area">
+                        <input type="file" name="foto_depan" accept="image/jpeg,image/jpg,image/png"
+                          onchange="previewImg(this,'prev-depan','icon-depan')">
+                        <img class="upload-preview" id="prev-depan" alt="Preview Depan">
+                        <div id="icon-depan">
+                          <i class="fa-solid fa-image fs-2 text-secondary mb-2"></i>
+                          <div class="small fw-semibold text-primary">Pilih file baru untuk mengganti</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 text-center">
+                      <label class="form-label fw-semibold d-block text-start">Foto Tampak Belakang Saat Ini</label>
+                      <div id="status_belakang" class="mb-2 text-start"></div>
+                      <div class="upload-area">
+                        <input type="file" name="foto_belakang" accept="image/jpeg,image/jpg,image/png"
+                          onchange="previewImg(this,'prev-belakang','icon-belakang')">
+                        <img class="upload-preview" id="prev-belakang" alt="Preview Belakang">
+                        <div id="icon-belakang">
+                          <i class="fa-solid fa-image fs-2 text-secondary mb-2"></i>
+                          <div class="small fw-semibold text-primary">Pilih file baru untuk mengganti</div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="card-footer bg-light py-3 d-flex justify-content-end gap-2">
+                  <a id="lnkBatalBawah" href="/dashboard" class="btn btn-outline-secondary px-4">Batal</a>
+                  <button type="submit" class="btn btn-primary fw-bold px-4"><i class="fa-solid fa-save me-2"></i>
+                    Simpan Perubahan</button>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/js/coreui.bundle.min.js"></script>
+    <script>
+      const segmentUrl = window.location.pathname.split('/');
+      const kodeHp = segmentUrl.pop();
+
+      document.getElementById('formPenyuntingan').action = `/kamtib/edit/${kodeHp}`;
+      const fallbackUrl = `/kamtib/detail/${kodeHp}`;
+      document.getElementById('lnkBatalAtas').href = fallbackUrl;
+      document.getElementById('lnkBatalBawah').href = fallbackUrl;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        fetch(`/kamtib/api/${kodeHp}`)
+          .then(res => res.json())
+          .then(response => {
+            if (!response.success) {
+              alert('Gagal mengambil data dari server.');
+              return;
+            }
+            const d = response.data;
+
+            document.getElementById('txtIDPerangkat').textContent = `KODE: ${d.kode_hp}`;
+            document.getElementById('nama_petugas').value = d.nama_petugas;
+            document.getElementById('nomor_hp').value = d.nomor_hp;
+            document.getElementById('merek').value = d.merek;
+            document.getElementById('model').value = d.model;
+            document.getElementById('warna').value = d.warna;
+
+            const statusDepan = document.getElementById('status_depan');
+            if (d.foto_depan) {
+              statusDepan.innerHTML = `<span class="badge bg-success"><i class="fa-solid fa-check me-1"></i> Tersimpan</span> <a href="/uploads/${d.foto_depan}" target="_blank" class="small ms-2 text-decoration-none"><i class="fa-solid fa-up-right-from-square"></i> Lihat Berkas</a>`;
+              const pDepan = document.getElementById('prev-depan');
+              pDepan.src = `/uploads/${d.foto_depan}`;
+              pDepan.style.display = 'block';
+              document.getElementById('icon-depan').style.display = 'none';
+            } else {
+              statusDepan.innerHTML = `<span class="badge bg-danger"><i class="fa-solid fa-times me-1"></i> Belum ada foto</span>`;
+            }
+
+            const statusBelakang = document.getElementById('status_belakang');
+            if (d.foto_belakang) {
+              statusBelakang.innerHTML = `<span class="badge bg-success"><i class="fa-solid fa-check me-1"></i> Tersimpan</span> <a href="/uploads/${d.foto_belakang}" target="_blank" class="small ms-2 text-decoration-none"><i class="fa-solid fa-up-right-from-square"></i> Lihat Berkas</a>`;
+              const pBelakang = document.getElementById('prev-belakang');
+              pBelakang.src = `/uploads/${d.foto_belakang}`;
+              pBelakang.style.display = 'block';
+              document.getElementById('icon-belakang').style.display = 'none';
+            } else {
+              statusBelakang.innerHTML = `<span class="badge bg-danger"><i class="fa-solid fa-times me-1"></i> Belum ada foto</span>`;
+            }
+          })
+          .catch(err => console.error('Gagal memproses fetch:', err));
+      });
+
+      function previewImg(input, previewId, iconContainerId) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const preview = document.getElementById(previewId);
+        const iconContainer = document.getElementById(iconContainerId);
+
+        const reader = new FileReader();
+        reader.onload = e => {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+          iconContainer.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+    </script>
+</body>
+
+</html>

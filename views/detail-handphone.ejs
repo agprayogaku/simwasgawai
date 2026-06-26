@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail <%= hp.kode_hp %> — Monitoring HP Lapas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="/dashboard" class="topbar-brand">
+      <div class="topbar-logo">
+        <img src="/images/kemenimipas.png" alt="kemenimipas" />
+      </div>
+      <div>
+        <div class="topbar-title">Monitoring HP</div>
+        <div class="topbar-sub">Lapas Kelas IIB Purwakarta</div>
+      </div>
+    </a>
+    <nav class="nav-tabs">
+      <a href="/dashboard" class="nav-tab">Dashboard</a>
+      <a href="/kamtib/input" class="nav-tab active">Registrasi HP</a>
+    </nav>
+    <div class="topbar-right">
+      <a href="/dashboard" class="btn btn-ghost btn-sm">Kembali</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container container-md">
+
+      <div class="page-header flex items-start justify-between" style="flex-wrap:wrap; gap:0.75rem;">
+        <div>
+          <div class="section-eyebrow">Manajemen Arsip Perangkat</div>
+          <h1 class="page-heading">Informasi Detail Registrasi</h1>
+          <p class="page-sub">Rincian spesifikasi dan dokumentasi handphone petugas terdaftar.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center; padding-top:0.25rem;">
+          <a href="/kamtib/edit/<%= hp.kode_hp %>" class="btn btn-outline btn-sm">Edit Data</a>
+          <a href="/kamtib/input" class="btn btn-primary btn-sm">+ Registrasi Baru</a>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:1.25rem; align-items:start;">
+
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="ios-list">
+            <div class="ios-list-section-title">Spesifikasi &amp; Pemilik</div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Nama Petugas</span>
+              <span class="ios-list-value">
+                <%= hp.nama_petugas %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Kode Registrasi</span>
+              <span class="ios-list-value mono">
+                <%= hp.kode_hp %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Merek Perangkat</span>
+              <span class="ios-list-value">
+                <%= hp.merek %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Model / Tipe</span>
+              <span class="ios-list-value">
+                <%= hp.model %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Warna Casing</span>
+              <span class="ios-list-value">
+                <%= hp.warna %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Nomor Telepon</span>
+              <span class="ios-list-value mono">
+                <%= hp.nomor_hp %>
+              </span>
+            </div>
+            <div class="ios-list-row">
+              <span class="ios-list-label">Status Titipan</span>
+              <span><span class="badge <%= hp.status === 'MASUK' ? 'badge-masuk' : 'badge-keluar' %>">
+                  <%= hp.status %>
+                </span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Berkas Foto Fisik Perangkat</span>
+              <% if (!hp.foto_depan && !hp.foto_belakang) { %>
+                <span style="font-size:0.75rem; color:var(--text-muted);">Belum ada foto</span>
+                <% } %>
+            </div>
+            <div class="card-body">
+              <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:0.875rem;">
+                <div>
+                  <div
+                    style="font-size:0.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.5rem;">
+                    Tampak Depan</div>
+                  <% if (hp.foto_depan) { %>
+                    <img src="/uploads/<%= hp.foto_depan %>" alt="Tampak Depan" class="foto-img">
+                    <% } else { %>
+                      <div class="foto-placeholder">
+                        <div class="foto-placeholder-mark">FOTO</div>
+                        <div class="foto-placeholder-text">Tampak Depan<br>Belum Diunggah</div>
+                      </div>
+                      <% } %>
+                </div>
+                <div>
+                  <div
+                    style="font-size:0.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.5rem;">
+                    Tampak Belakang</div>
+                  <% if (hp.foto_belakang) { %>
+                    <img src="/uploads/<%= hp.foto_belakang %>" alt="Tampak Belakang" class="foto-img">
+                    <% } else { %>
+                      <div class="foto-placeholder">
+                        <div class="foto-placeholder-mark">FOTO</div>
+                        <div class="foto-placeholder-text">Tampak Belakang<br>Belum Diunggah</div>
+                      </div>
+                      <% } %>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="/kamtib/edit/<%= hp.kode_hp %>" class="btn btn-outline btn-sm">Perbarui Foto</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.875rem;">
+
+          <div class="qr-card-wrap" style="width:100%;">
+            <div class="ios-list-section-title" style="padding:0 0 0.75rem; text-align:center;">Label QR Code</div>
+            <div class="qr-owner-name">
+              <%= hp.nama_petugas %>
+            </div>
+            <div class="qr-image-wrap">
+              <img src="<%= qrImageUrl %>" alt="Label QR <%= hp.kode_hp %>">
+            </div>
+            <div class="qr-kode-chip">
+              <%= hp.kode_hp %>
+            </div>
+          </div>
+
+          <div style="width:100%; display:flex; flex-direction:column; gap:0.5rem;">
+            <a href="<%= qrImageUrl %>" download="<%= qrImageName %>" class="btn btn-primary btn-sm btn-block">
+              Unduh Gambar QR
+            </a>
+            <a href="/kamtib/edit/<%= hp.kode_hp %>" class="btn btn-outline btn-sm btn-block">
+              Edit Data
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+
+</html>

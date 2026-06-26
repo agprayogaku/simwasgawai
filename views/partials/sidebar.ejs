@@ -1,0 +1,35 @@
+<div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+  <div class="sidebar-brand d-none d-md-flex align-items-center justify-content-center" style="padding: 1rem;">
+    <img src="/images/kemenimipas.png" alt="Logo" height="40" class="me-2" />
+    <div class="text-start">
+      <div class="fw-bold fs-6">Sistem Kamtib</div>
+      <div class="small" style="font-size: 0.7rem;">Lapas Kelas IIB</div>
+    </div>
+  </div>
+  <ul class="sidebar-nav" data-coreui="navigation" data-simplebar="">
+    <li class="nav-title">Menu Utama</li>
+    <li class="nav-item">
+      <a class="nav-link" href="/dashboard">
+        <i class="nav-icon fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+    </li>
+
+    <% if (roleUser==='KAMTIB' || roleUser==='ADMINISTRATOR' ) { %>
+      <li class="nav-title">Administrasi</li>
+      <li class="nav-item">
+        <a class="nav-link" href="/kamtib/input">
+          <i class="nav-icon fa-solid fa-mobile-screen-button"></i> Registrasi HP
+        </a>
+      </li>
+      <% } %>
+
+        <% if (roleUser==='P2U' || roleUser==='ADMINISTRATOR' ) { %>
+          <li class="nav-title">Operasional Pintu Utama</li>
+          <li class="nav-item">
+            <a class="nav-link" href="/p2u/scan">
+              <i class="nav-icon fa-solid fa-qrcode"></i> Pos Scan P2U
+            </a>
+          </li>
+          <% } %>
+  </ul>
+</div>

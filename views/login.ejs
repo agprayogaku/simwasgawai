@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Sistem Monitoring HP Lapas</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/css/coreui.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-light d-flex flex-row align-items-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card-group d-block d-md-flex row">
+          <div class="card col-md-7 p-4 mb-0 shadow-sm border-top-primary border-top-4">
+            <div class="card-body text-center">
+
+              <img src="/images/kemenimipas.png" alt="Logo" height="80" class="mb-3" />
+              <h3 class="mb-1 text-primary">Monitoring HP</h3>
+              <p class="text-medium-emphasis small mb-4">Lapas Kelas IIB Purwakarta</p>
+
+              <form action="/login" method="POST">
+                <div class="input-group mb-3">
+                  <span class="input-group-text bg-white"><i class="fa-solid fa-user text-muted"></i></span>
+                  <input class="form-control" type="text" name="username" placeholder="Username" required autofocus
+                    autocomplete="username">
+                </div>
+                <div class="input-group mb-4">
+                  <span class="input-group-text bg-white"><i class="fa-solid fa-lock text-muted"></i></span>
+                  <input class="form-control" type="password" name="password" placeholder="Password" required
+                    autocomplete="current-password">
+                </div>
+                <div class="d-grid">
+                  <button class="btn btn-primary fw-bold" type="submit">Masuk Sistem</button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
